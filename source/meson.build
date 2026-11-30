@@ -141,5 +141,6 @@ galactic_fall_executable = executable(
     xml_parser_dependency,
     xml_puny_dom_dependency,
     xml_stream_dependency,
-  ]
+  ],
+  install: true,
 )
