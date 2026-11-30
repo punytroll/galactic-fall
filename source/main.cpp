@@ -1931,7 +1931,8 @@ void LoadGameFromElement(const XML::Element * SaveElement)
         if(SaveChild->GetName() == "command-mind")
         {
             assert(SaveChild->HasAttribute("object-identifier") == true);
-            g_CommandMind = dynamic_cast< CommandMind * >(ObjectsByIdentifier.at(SaveChild->GetAttribute("object-identifier")));
+            assert(g_CommandMind == nullptr);
+            g_CommandMind = dynamic_cast<CommandMind *>(ObjectsByIdentifier.at(SaveChild->GetAttribute("object-identifier")));
             assert(g_CommandMind != nullptr);
             g_CommandMind->ConnectDestroyingCallback(OnInputMindDestroying);
         }
