@@ -1464,29 +1464,6 @@ void LoadGameFromElement(const XML::Element * SaveElement)
                         }
                     }
                 }
-                else if(ObjectChild->GetName() == "aspect-physical")
-                {
-                    // assert that the object supports the physical aspect
-                    assert(NewObject->GetAspectPhysical() != nullptr);
-                    // read data related to the physical aspect
-                    for(auto AspectChild : ObjectChild->GetChildElements())
-                    {
-                        if(AspectChild->GetName() == "radial-size")
-                        {
-                            assert(AspectChild->HasAttribute("value") == true);
-                            NewObject->GetAspectPhysical()->SetRadialSize(from_string_cast< float >(AspectChild->GetAttribute("value")));
-                        }
-                        else if(AspectChild->GetName() == "space-requirement")
-                        {
-                            assert(AspectChild->HasAttribute("value") == true);
-                            NewObject->GetAspectPhysical()->SetSpaceRequirement(from_string_cast< float >(AspectChild->GetAttribute("value")));
-                        }
-                        else
-                        {
-                            throw std::runtime_error("The \"" + ObjectChild->GetName() + "\" element for the object \"" + SaveChild->GetAttribute("object-identifier") + "\" contains an unknown element \"" + AspectChild->GetName() + "\".");
-                        }
-                    }
-                }
                 else if(ObjectChild->GetName() == "aspect-position")
                 {
                     // assert that the object supports the position aspect
@@ -1508,60 +1485,6 @@ void LoadGameFromElement(const XML::Element * SaveElement)
                             assert(AspectChild->HasAttribute("y") == true);
                             assert(AspectChild->HasAttribute("z") == true);
                             NewObject->GetAspectPosition()->SetPosition(Vector3f::CreateFromComponents(from_string_cast< float >(AspectChild->GetAttribute("x")), from_string_cast< float >(AspectChild->GetAttribute("y")), from_string_cast< float >(AspectChild->GetAttribute("z"))));
-                        }
-                        else
-                        {
-                            throw std::runtime_error("The \"" + ObjectChild->GetName() + "\" element for the object \"" + SaveChild->GetAttribute("object-identifier") + "\" contains an unknown element \"" + AspectChild->GetName() + "\".");
-                        }
-                    }
-                }
-                else if(ObjectChild->GetName() == "aspect-visualization")
-                {
-                    // assert that the object supports the visualization aspect
-                    assert(NewObject->GetAspectVisualization() != nullptr);
-                    // read data related to the visualization aspect
-                    for(auto AspectChild : ObjectChild->GetChildElements())
-                    {
-                        if(AspectChild->GetName() == "part")
-                        {
-                            assert(AspectChild->HasAttribute("identifier") == true);
-                            
-                            auto NewPartStyle(new Graphics::Style());
-                            
-                            for(auto PartChild : AspectChild->GetChildElements())
-                            {
-                                if(PartChild->GetName() == "style-diffuse-color")
-                                {
-                                    assert(PartChild->HasAttribute("red") == true);
-                                    assert(PartChild->HasAttribute("green") == true);
-                                    assert(PartChild->HasAttribute("blue") == true);
-                                    assert(PartChild->HasAttribute("opacity") == true);
-                                    NewPartStyle->SetDiffuseColor(Graphics::ColorRGBO(from_string_cast< float >(PartChild->GetAttribute("red")), from_string_cast< float >(PartChild->GetAttribute("green")), from_string_cast< float >(PartChild->GetAttribute("blue")), from_string_cast< float >(PartChild->GetAttribute("opacity"))));
-                                }
-                                else if(PartChild->GetName() == "style-specular-color")
-                                {
-                                    assert(PartChild->HasAttribute("red") == true);
-                                    assert(PartChild->HasAttribute("green") == true);
-                                    assert(PartChild->HasAttribute("blue") == true);
-                                    assert(PartChild->HasAttribute("opacity") == true);
-                                    NewPartStyle->SetSpecularColor(Graphics::ColorRGBO(from_string_cast< float >(PartChild->GetAttribute("red")), from_string_cast< float >(PartChild->GetAttribute("green")), from_string_cast< float >(PartChild->GetAttribute("blue")), from_string_cast< float >(PartChild->GetAttribute("opacity"))));
-                                }
-                                else if(PartChild->GetName() == "style-shininess")
-                                {
-                                    assert(PartChild->HasAttribute("value") == true);
-                                    NewPartStyle->SetShininess(from_string_cast< float >(PartChild->GetAttribute("value")));
-                                }
-                                else if(PartChild->GetName() == "style-program-identifier")
-                                {
-                                    assert(PartChild->HasAttribute("value") == true);
-                                    NewPartStyle->SetProgramIdentifier(PartChild->GetAttribute("value"));
-                                }
-                                else
-                                {
-                                    throw std::runtime_error("The \"" + ObjectChild->GetName() + "\" element for the object \"" + SaveChild->GetAttribute("object-identifier") + "\" contains an unknown element \"" + PartChild->GetName() + "\".");
-                                }
-                            }
-                            NewObject->GetAspectVisualization()->GetVisualizationPrototype()->SetPartStyle(AspectChild->GetAttribute("identifier"), NewPartStyle);
                         }
                         else
                         {
@@ -1600,21 +1523,6 @@ void LoadGameFromElement(const XML::Element * SaveElement)
                             {
                                 assert(TypeSpecificChild->HasAttribute("value") == true);
                                 NewBattery->SetEnergy(from_string_cast< float >(TypeSpecificChild->GetAttribute("value")));
-                            }
-                            else if(TypeSpecificChild->GetName() == "energy-capacity")
-                            {
-                                assert(TypeSpecificChild->HasAttribute("value") == true);
-                                NewBattery->SetEnergyCapacity(from_string_cast< float >(TypeSpecificChild->GetAttribute("value")));
-                            }
-                            else if(TypeSpecificChild->GetName() == "maximum-power-input")
-                            {
-                                assert(TypeSpecificChild->HasAttribute("value") == true);
-                                NewBattery->SetMaximumPowerInput(from_string_cast< float >(TypeSpecificChild->GetAttribute("value")));
-                            }
-                            else if(TypeSpecificChild->GetName() == "maximum-power-output")
-                            {
-                                assert(TypeSpecificChild->HasAttribute("value") == true);
-                                NewBattery->SetMaximumPowerOutput(from_string_cast< float >(TypeSpecificChild->GetAttribute("value")));
                             }
                             else
                             {
@@ -1700,21 +1608,6 @@ void LoadGameFromElement(const XML::Element * SaveElement)
                                 assert(TypeSpecificChild->HasAttribute("value") == true);
                                 NewGenerator->SetEnergy(from_string_cast< float >(TypeSpecificChild->GetAttribute("value")));
                             }
-                            else if(TypeSpecificChild->GetName() == "energy-capacity")
-                            {
-                                assert(TypeSpecificChild->HasAttribute("value") == true);
-                                NewGenerator->SetEnergyCapacity(from_string_cast< float >(TypeSpecificChild->GetAttribute("value")));
-                            }
-                            else if(TypeSpecificChild->GetName() == "maximum-power-input")
-                            {
-                                assert(TypeSpecificChild->HasAttribute("value") == true);
-                                NewGenerator->SetMaximumPowerInput(from_string_cast< float >(TypeSpecificChild->GetAttribute("value")));
-                            }
-                            else if(TypeSpecificChild->GetName() == "maximum-power-output")
-                            {
-                                assert(TypeSpecificChild->HasAttribute("value") == true);
-                                NewGenerator->SetMaximumPowerOutput(from_string_cast< float >(TypeSpecificChild->GetAttribute("value")));
-                            }
                             else
                             {
                                 throw std::runtime_error("The \"" + ObjectChild->GetName() + "\" element for the object \"" + SaveChild->GetAttribute("object-identifier") + "\" contains an unknown element \"" + TypeSpecificChild->GetName() + "\".");
@@ -1774,40 +1667,10 @@ void LoadGameFromElement(const XML::Element * SaveElement)
                                 assert(TypeSpecificChild->HasAttribute("value") == true);
                                 NewShip->SetFuel(from_string_cast< float >(TypeSpecificChild->GetAttribute("value")));
                             }
-                            else if(TypeSpecificChild->GetName() == "fuel-capacity")
-                            {
-                                assert(TypeSpecificChild->HasAttribute("value") == true);
-                                NewShip->SetFuelCapacity(from_string_cast< float >(TypeSpecificChild->GetAttribute("value")));
-                            }
-                            else if(TypeSpecificChild->GetName() == "fuel-needed-to-jump")
-                            {
-                                assert(TypeSpecificChild->HasAttribute("value") == true);
-                                NewShip->SetFuelNeededToJump(from_string_cast< float >(TypeSpecificChild->GetAttribute("value")));
-                            }
                             else if(TypeSpecificChild->GetName() == "hull")
                             {
                                 assert(TypeSpecificChild->HasAttribute("value") == true);
                                 NewShip->SetHull(from_string_cast< float >(TypeSpecificChild->GetAttribute("value")));
-                            }
-                            else if(TypeSpecificChild->GetName() == "hull-capacity")
-                            {
-                                assert(TypeSpecificChild->HasAttribute("value") == true);
-                                NewShip->SetHullCapacity(from_string_cast< float >(TypeSpecificChild->GetAttribute("value")));
-                            }
-                            else if(TypeSpecificChild->GetName() == "maximum-forward-thrust")
-                            {
-                                assert(TypeSpecificChild->HasAttribute("value") == true);
-                                NewShip->SetMaximumForwardThrust(from_string_cast< float >(TypeSpecificChild->GetAttribute("value")));
-                            }
-                            else if(TypeSpecificChild->GetName() == "maximum-speed")
-                            {
-                                assert(TypeSpecificChild->HasAttribute("value") == true);
-                                NewShip->SetMaximumSpeed(from_string_cast< float >(TypeSpecificChild->GetAttribute("value")));
-                            }
-                            else if(TypeSpecificChild->GetName() == "maximum-turn-speed")
-                            {
-                                assert(TypeSpecificChild->HasAttribute("value") == true);
-                                NewShip->SetMaximumTurnSpeed(from_string_cast< float >(TypeSpecificChild->GetAttribute("value")));
                             }
                             else if(TypeSpecificChild->GetName() == "target")
                             {
@@ -1857,21 +1720,6 @@ void LoadGameFromElement(const XML::Element * SaveElement)
                                 assert(TypeSpecificChild->HasAttribute("value") == true);
                                 NewTurret->SetEnergy(from_string_cast< float >(TypeSpecificChild->GetAttribute("value")));
                             }
-                            else if(TypeSpecificChild->GetName() == "energy-capacity")
-                            {
-                                assert(TypeSpecificChild->HasAttribute("value") == true);
-                                NewTurret->SetEnergyCapacity(from_string_cast< float >(TypeSpecificChild->GetAttribute("value")));
-                            }
-                            else if(TypeSpecificChild->GetName() == "maximum-power-input")
-                            {
-                                assert(TypeSpecificChild->HasAttribute("value") == true);
-                                NewTurret->SetMaximumPowerInput(from_string_cast< float >(TypeSpecificChild->GetAttribute("value")));
-                            }
-                            else if(TypeSpecificChild->GetName() == "maximum-power-output")
-                            {
-                                assert(TypeSpecificChild->HasAttribute("value") == true);
-                                NewTurret->SetMaximumPowerOutput(from_string_cast< float >(TypeSpecificChild->GetAttribute("value")));
-                            }
                             else
                             {
                                 throw std::runtime_error("The \"" + ObjectChild->GetName() + "\" element for the object \"" + SaveChild->GetAttribute("object-identifier") + "\" contains an unknown element \"" + TypeSpecificChild->GetName() + "\".");
@@ -1889,21 +1737,6 @@ void LoadGameFromElement(const XML::Element * SaveElement)
                             {
                                 assert(TypeSpecificChild->HasAttribute("value") == true);
                                 NewProjectileWeapon->SetEnergy(from_string_cast<float>(TypeSpecificChild->GetAttribute("value")));
-                            }
-                            else if(TypeSpecificChild->GetName() == "energy-capacity")
-                            {
-                                assert(TypeSpecificChild->HasAttribute("value") == true);
-                                NewProjectileWeapon->SetEnergyCapacity(from_string_cast<float>(TypeSpecificChild->GetAttribute("value")));
-                            }
-                            else if(TypeSpecificChild->GetName() == "maximum-power-input")
-                            {
-                                assert(TypeSpecificChild->HasAttribute("value") == true);
-                                NewProjectileWeapon->SetMaximumPowerInput(from_string_cast<float>(TypeSpecificChild->GetAttribute("value")));
-                            }
-                            else if(TypeSpecificChild->GetName() == "maximum-power-output")
-                            {
-                                assert(TypeSpecificChild->HasAttribute("value") == true);
-                                NewProjectileWeapon->SetMaximumPowerOutput(from_string_cast<float>(TypeSpecificChild->GetAttribute("value")));
                             }
                             else
                             {

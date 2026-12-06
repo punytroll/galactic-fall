@@ -158,9 +158,6 @@ auto GameSaver::m_WriteBattery(Battery * Battery) -> void
 {
     assert(Battery != nullptr);
     m_XMLStream << element << "energy" << attribute << "value" << value << Battery->GetEnergy() << end;
-    m_XMLStream << element << "energy-capacity" << attribute << "value" << value << Battery->GetEnergyCapacity() << end;
-    m_XMLStream << element << "maximum-power-input" << attribute << "value" << value << Battery->GetMaximumPowerInput() << end;
-    m_XMLStream << element << "maximum-power-output" << attribute << "value" << value << Battery->GetMaximumPowerOutput() << end;
 }
 
 auto GameSaver::m_WriteCharacter(Character * Character) -> void
@@ -189,9 +186,6 @@ auto GameSaver::m_WriteGenerator(Generator * Generator) -> void
 {
     assert(Generator != nullptr);
     m_XMLStream << element << "energy" << attribute << "value" << value << Generator->GetEnergy() << end;
-    m_XMLStream << element << "energy-capacity" << attribute << "value" << value << Generator->GetEnergyCapacity() << end;
-    m_XMLStream << element << "maximum-power-input" << attribute << "value" << value << Generator->GetMaximumPowerInput() << end;
-    m_XMLStream << element << "maximum-power-output" << attribute << "value" << value << Generator->GetMaximumPowerOutput() << end;
 }
 
 auto GameSaver::m_WriteHangar(Hangar * Hangar) -> void
@@ -234,41 +228,11 @@ auto GameSaver::m_WriteObject(Object * WriteObject) -> void
         }
         m_XMLStream << end;
     }
-    if(WriteObject->GetAspectPhysical() != nullptr)
-    {
-        m_XMLStream << element << "aspect-physical";
-        m_XMLStream << element << "radial-size" << attribute << "value" << value << WriteObject->GetAspectPhysical()->GetRadialSize() << end;
-        m_XMLStream << element << "space-requirement" << attribute << "value" << value << WriteObject->GetAspectPhysical()->GetSpaceRequirement() << end;
-        m_XMLStream << end;
-    }
     if(WriteObject->GetAspectPosition() != nullptr)
     {
         m_XMLStream << element << "aspect-position";
         m_XMLStream << element << "orientation" << attribute << "w" << value << WriteObject->GetAspectPosition()->GetOrientation()[0] << attribute << "x" << value << WriteObject->GetAspectPosition()->GetOrientation()[1] << attribute << "y" << value << WriteObject->GetAspectPosition()->GetOrientation()[2] << attribute << "z" << value << WriteObject->GetAspectPosition()->GetOrientation()[3] << end;
         m_XMLStream << element << "position" << attribute << "x" << value << WriteObject->GetAspectPosition()->GetPosition()[0] << attribute << "y" << value << WriteObject->GetAspectPosition()->GetPosition()[1] << attribute << "z" << value << WriteObject->GetAspectPosition()->GetPosition()[2] << end;
-        m_XMLStream << end;
-    }
-    if(WriteObject->GetAspectVisualization() != nullptr)
-    {
-        m_XMLStream << element << "aspect-visualization";
-        for(auto PartStyle : WriteObject->GetAspectVisualization()->GetVisualizationPrototype()->GetPartStyles())
-        {
-            m_XMLStream << element << "part" << attribute << "identifier" << value << PartStyle.first;
-            if(PartStyle.second->HasDiffuseColor() == true)
-            {
-                m_XMLStream << element << "style-diffuse-color" << attribute << "red" << value << PartStyle.second->GetDiffuseColor().GetRed() << attribute << "green" << value << PartStyle.second->GetDiffuseColor().GetGreen() << attribute << "blue" << value << PartStyle.second->GetDiffuseColor().GetBlue() << attribute << "opacity" << value << PartStyle.second->GetDiffuseColor().GetOpacity() << end;
-            }
-            if(PartStyle.second->HasSpecularColor() == true)
-            {
-                m_XMLStream << element << "style-specular-color" << attribute << "red" << value << PartStyle.second->GetSpecularColor().GetRed() << attribute << "green" << value << PartStyle.second->GetSpecularColor().GetGreen() << attribute << "blue" << value << PartStyle.second->GetSpecularColor().GetBlue() << attribute << "opacity" << value << PartStyle.second->GetSpecularColor().GetOpacity() << end;
-            }
-            if(PartStyle.second->HasShininess() == true)
-            {
-                m_XMLStream << element << "style-shininess" << attribute << "value" << value << PartStyle.second->GetShininess() << end;
-            }
-            m_XMLStream << element << "style-program-identifier" << attribute << "value" << value << PartStyle.second->GetProgramIdentifier() << end;
-            m_XMLStream << end;
-        }
         m_XMLStream << end;
     }
     m_XMLStream << element << "type-specific";
@@ -347,17 +311,15 @@ auto GameSaver::m_WriteObjectRecursive(Object * WriteObject) -> void
     }
 }
 
+auto GameSaver::m_WriteProjectileWeapon(ProjectileWeapon * ProjectileWeapon) -> void
+{
+    assert(ProjectileWeapon != nullptr);
+    m_XMLStream << element << "energy" << attribute << "value" << value << ProjectileWeapon->GetEnergy() << end;
+}
+
 auto GameSaver::m_WriteShip(Ship * Ship) -> void
 {
     assert(Ship != nullptr);
-    // save maximum & capacity values
-    m_XMLStream << element << "fuel-capacity" << attribute << "value" << value << Ship->GetFuelCapacity() << end;
-    m_XMLStream << element << "fuel-needed-to-jump" << attribute << "value" << value << Ship->GetFuelNeededToJump() << end;
-    m_XMLStream << element << "hull-capacity" << attribute << "value" << value << Ship->GetHullCapacity() << end;
-    m_XMLStream << element << "maximum-forward-thrust" << attribute << "value" << value << Ship->GetMaximumForwardThrust() << end;
-    m_XMLStream << element << "maximum-speed" << attribute << "value" << value << Ship->GetMaximumSpeed() << end;
-    m_XMLStream << element << "maximum-turn-speed" << attribute << "value" << value << Ship->GetMaximumTurnSpeed() << end;
-    // save current values
     assert(Ship->GetFaction() != nullptr);
     m_Factions.emplace(Ship->GetFaction());
     m_XMLStream << element << "faction" << attribute << "object-identifier" << value << m_GetOrRegisterObjectIdentifier(Ship->GetFaction()) << end;
@@ -376,16 +338,4 @@ auto GameSaver::m_WriteTurret(Turret * Turret) -> void
 {
     assert(Turret != nullptr);
     m_XMLStream << element << "energy" << attribute << "value" << value << Turret->GetEnergy() << end;
-    m_XMLStream << element << "energy-capacity" << attribute << "value" << value << Turret->GetEnergyCapacity() << end;
-    m_XMLStream << element << "maximum-power-input" << attribute << "value" << value << Turret->GetMaximumPowerInput() << end;
-    m_XMLStream << element << "maximum-power-output" << attribute << "value" << value << Turret->GetMaximumPowerOutput() << end;
-}
-
-auto GameSaver::m_WriteProjectileWeapon(ProjectileWeapon * ProjectileWeapon) -> void
-{
-    assert(ProjectileWeapon != nullptr);
-    m_XMLStream << element << "energy" << attribute << "value" << value << ProjectileWeapon->GetEnergy() << end;
-    m_XMLStream << element << "energy-capacity" << attribute << "value" << value << ProjectileWeapon->GetEnergyCapacity() << end;
-    m_XMLStream << element << "maximum-power-input" << attribute << "value" << value << ProjectileWeapon->GetMaximumPowerInput() << end;
-    m_XMLStream << element << "maximum-power-output" << attribute << "value" << value << ProjectileWeapon->GetMaximumPowerOutput() << end;
 }
