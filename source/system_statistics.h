@@ -1,173 +1,160 @@
 /**
  * galactic-fall
- * Copyright (C) 2008-2019  Aram Altschudjian, Hagen Möbius
- * 
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version 2
- * of the License, or (at your option) any later version.
- * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- * 
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * Copyright (C) 2008-2026  Aram Altschudjian, Hagen Möbius
+ * SPDX-License-Identifier: MIT
 **/
 
-#ifndef SYSTEM_STATISTICS_H
-#define SYSTEM_STATISTICS_H
+#ifndef GALACTIC_FALL__SOURCE__SYSTEM_STATISTICS_H
+#define GALACTIC_FALL__SOURCE__SYSTEM_STATISTICS_H
 
 #include <cstdint>
 
 class SystemStatistics
 {
 public:
-	// getters
-	float GetAISecondsThisFrame(void) const;
-	std::uint32_t GetCommoditiesInCurrentSystemThisFrame(void) const;
-	std::uint32_t GetDispatchedMessagesThisFrame(void) const;
-	float GetFramesPerSecond(void) const;
-	float GetFrameToFrameSecondsThisFrame(void) const;
-	float GetGraphicsSecondsThisFrame(void) const;
-	float GetMessagingSecondsThisFrame(void) const;
-	float GetPhysicsSecondsThisFrame(void) const;
-	float GetProcessingSecondsThisFrame(void) const;
-	std::uint32_t GetShipsInCurrentSystemThisFrame(void) const;
-	std::uint32_t GetShotsInCurrentSystemThisFrame(void) const;
-	// setters
-	void SetAISecondsThisFrame(float AISecondsThisFrame);
-	void SetCommoditiesInCurrentSystemThisFrame(std::uint32_t CommoditiesInCurrentSystemThisFrame);
-	void SetDispatchedMessagesThisFrame(std::uint32_t DispatchedMessagesThisFrame);
-	void SetFrameToFrameSecondsThisFrame(float FrameToFrameSecondsThisFrame);
-	void SetGraphicsSecondsThisFrame(float GraphicsSecondsThisFrame);
-	void SetMessagingSecondsThisFrame(float MessagingSecondsThisFrame);
-	void SetPhysicsSecondsThisFrame(float PhysicsSecondsThisFrame);
-	void SetProcessingSecondsThisFrame(float ProcessingSecondsThisFrame);
-	void SetShipsInCurrentSystemThisFrame(std::uint32_t ShipsInCurrentSystemThisFrame);
-	void SetShotsInCurrentSystemThisFrame(std::uint32_t ShotsInCurrentSystemThisFrame);
-	// modifiers
-	void NextFrame(void);
+    // getters
+    auto GetAISecondsThisFrame() const -> float;
+    auto GetCommoditiesInCurrentSystemThisFrame() const -> std::uint32_t;
+    auto GetDispatchedMessagesThisFrame() const -> std::uint32_t;
+    auto GetFramesPerSecond() const -> float;
+    auto GetFrameToFrameSecondsThisFrame() const -> float;
+    auto GetGraphicsSecondsThisFrame() const -> float;
+    auto GetMessagingSecondsThisFrame() const -> float;
+    auto GetPhysicsSecondsThisFrame() const -> float;
+    auto GetProcessingSecondsThisFrame() const -> float;
+    auto GetShipsInCurrentSystemThisFrame() const -> std::uint32_t;
+    auto GetShotsInCurrentSystemThisFrame() const -> std::uint32_t;
+    // setters
+    auto SetAISecondsThisFrame(float AISecondsThisFrame) -> void;
+    auto SetCommoditiesInCurrentSystemThisFrame(std::uint32_t CommoditiesInCurrentSystemThisFrame) -> void;
+    auto SetDispatchedMessagesThisFrame(std::uint32_t DispatchedMessagesThisFrame) -> void;
+    auto SetFrameToFrameSecondsThisFrame(float FrameToFrameSecondsThisFrame) -> void;
+    auto SetGraphicsSecondsThisFrame(float GraphicsSecondsThisFrame) -> void;
+    auto SetMessagingSecondsThisFrame(float MessagingSecondsThisFrame) -> void;
+    auto SetPhysicsSecondsThisFrame(float PhysicsSecondsThisFrame) -> void;
+    auto SetProcessingSecondsThisFrame(float ProcessingSecondsThisFrame) -> void;
+    auto SetShipsInCurrentSystemThisFrame(std::uint32_t ShipsInCurrentSystemThisFrame) -> void;
+    auto SetShotsInCurrentSystemThisFrame(std::uint32_t ShotsInCurrentSystemThisFrame) -> void;
+    // modifiers
+    auto NextFrame() -> void;
 private:
-	float _AISecondsThisFrame;
-	std::uint32_t _CommoditiesInCurrentSystemThisFrame;
-	std::uint32_t _DispatchedMessagesThisFrame;
-	float _FramesPerSecond;
-	float _FrameToFrameSecondsThisFrame;
-	float _GraphicsSecondsThisFrame;
-	float _MessageSecondsThisFrame;
-	float _PhysicsSecondsThisFrame;
-	float _ProcessingSecondsThisFrame;
-	std::uint32_t _ShipsInCurrentSystemThisFrame;
-	std::uint32_t _ShotsInCurrentSystemThisFrame;
+    float m_AISecondsThisFrame;
+    std::uint32_t m_CommoditiesInCurrentSystemThisFrame;
+    std::uint32_t m_DispatchedMessagesThisFrame;
+    float m_FramesPerSecond;
+    float m_FrameToFrameSecondsThisFrame;
+    float m_GraphicsSecondsThisFrame;
+    float m_MessageSecondsThisFrame;
+    float m_PhysicsSecondsThisFrame;
+    float m_ProcessingSecondsThisFrame;
+    std::uint32_t m_ShipsInCurrentSystemThisFrame;
+    std::uint32_t m_ShotsInCurrentSystemThisFrame;
 };
 
-inline float SystemStatistics::GetAISecondsThisFrame(void) const
+inline auto SystemStatistics::GetAISecondsThisFrame() const -> float
 {
-	return _AISecondsThisFrame;
+    return m_AISecondsThisFrame;
 }
 
-inline std::uint32_t SystemStatistics::GetCommoditiesInCurrentSystemThisFrame(void) const
+inline auto SystemStatistics::GetCommoditiesInCurrentSystemThisFrame() const -> std::uint32_t
 {
-	return _CommoditiesInCurrentSystemThisFrame;
+    return m_CommoditiesInCurrentSystemThisFrame;
 }
 
-inline std::uint32_t SystemStatistics::GetDispatchedMessagesThisFrame(void) const
+inline auto SystemStatistics::GetDispatchedMessagesThisFrame() const -> std::uint32_t
 {
-	return _DispatchedMessagesThisFrame;
+    return m_DispatchedMessagesThisFrame;
 }
 
-inline float SystemStatistics::GetFramesPerSecond(void) const
+inline auto SystemStatistics::GetFramesPerSecond() const -> float
 {
-	return _FramesPerSecond;
+    return m_FramesPerSecond;
 }
 
-inline float SystemStatistics::GetFrameToFrameSecondsThisFrame(void) const
+inline auto SystemStatistics::GetFrameToFrameSecondsThisFrame() const -> float
 {
-	return _FrameToFrameSecondsThisFrame;
+    return m_FrameToFrameSecondsThisFrame;
 }
 
-inline float SystemStatistics::GetGraphicsSecondsThisFrame(void) const
+inline auto SystemStatistics::GetGraphicsSecondsThisFrame() const -> float
 {
-	return _GraphicsSecondsThisFrame;
+    return m_GraphicsSecondsThisFrame;
 }
 
-inline float SystemStatistics::GetMessagingSecondsThisFrame(void) const
+inline auto SystemStatistics::GetMessagingSecondsThisFrame() const -> float
 {
-	return _MessageSecondsThisFrame;
+    return m_MessageSecondsThisFrame;
 }
 
-inline float SystemStatistics::GetPhysicsSecondsThisFrame(void) const
+inline auto SystemStatistics::GetPhysicsSecondsThisFrame() const -> float
 {
-	return _PhysicsSecondsThisFrame;
+    return m_PhysicsSecondsThisFrame;
 }
 
-inline float SystemStatistics::GetProcessingSecondsThisFrame(void) const
+inline auto SystemStatistics::GetProcessingSecondsThisFrame() const -> float
 {
-	return _ProcessingSecondsThisFrame;
+    return m_ProcessingSecondsThisFrame;
 }
 
-inline std::uint32_t SystemStatistics::GetShipsInCurrentSystemThisFrame(void) const
+inline auto SystemStatistics::GetShipsInCurrentSystemThisFrame() const -> std::uint32_t
 {
-	return _ShipsInCurrentSystemThisFrame;
+    return m_ShipsInCurrentSystemThisFrame;
 }
 
-inline std::uint32_t SystemStatistics::GetShotsInCurrentSystemThisFrame(void) const
+inline auto SystemStatistics::GetShotsInCurrentSystemThisFrame() const -> std::uint32_t
 {
-	return _ShotsInCurrentSystemThisFrame;
+    return m_ShotsInCurrentSystemThisFrame;
 }
 
-inline void SystemStatistics::SetAISecondsThisFrame(float AISecondsThisFrame)
+inline auto SystemStatistics::SetAISecondsThisFrame(float AISecondsThisFrame) -> void
 {
-	_AISecondsThisFrame = AISecondsThisFrame;
+    m_AISecondsThisFrame = AISecondsThisFrame;
 }
 
-inline void SystemStatistics::SetCommoditiesInCurrentSystemThisFrame(std::uint32_t CommoditiesInCurrentSystemThisFrame)
+inline auto SystemStatistics::SetCommoditiesInCurrentSystemThisFrame(std::uint32_t CommoditiesInCurrentSystemThisFrame) -> void
 {
-	_CommoditiesInCurrentSystemThisFrame = CommoditiesInCurrentSystemThisFrame;
+    m_CommoditiesInCurrentSystemThisFrame = CommoditiesInCurrentSystemThisFrame;
 }
 
-inline void SystemStatistics::SetDispatchedMessagesThisFrame(std::uint32_t DispatchedMessagesThisFrame)
+inline auto SystemStatistics::SetDispatchedMessagesThisFrame(std::uint32_t DispatchedMessagesThisFrame) -> void
 {
-	_DispatchedMessagesThisFrame = DispatchedMessagesThisFrame;
+    m_DispatchedMessagesThisFrame = DispatchedMessagesThisFrame;
 }
 
-inline void SystemStatistics::SetFrameToFrameSecondsThisFrame(float FrameToFrameSecondsThisFrame)
+inline auto SystemStatistics::SetFrameToFrameSecondsThisFrame(float FrameToFrameSecondsThisFrame) -> void
 {
-	_FrameToFrameSecondsThisFrame = FrameToFrameSecondsThisFrame;
-	_FramesPerSecond = 1.0f / FrameToFrameSecondsThisFrame;
+    m_FrameToFrameSecondsThisFrame = FrameToFrameSecondsThisFrame;
+    m_FramesPerSecond = 1.0f / FrameToFrameSecondsThisFrame;
 }
 
-inline void SystemStatistics::SetGraphicsSecondsThisFrame(float GraphicsSecondsThisFrame)
+inline auto SystemStatistics::SetGraphicsSecondsThisFrame(float GraphicsSecondsThisFrame) -> void
 {
-	_GraphicsSecondsThisFrame = GraphicsSecondsThisFrame;
+    m_GraphicsSecondsThisFrame = GraphicsSecondsThisFrame;
 }
 
-inline void SystemStatistics::SetMessagingSecondsThisFrame(float MessagingSecondsThisFrame)
+inline auto SystemStatistics::SetMessagingSecondsThisFrame(float MessagingSecondsThisFrame) -> void
 {
-	_MessageSecondsThisFrame = MessagingSecondsThisFrame;
+    m_MessageSecondsThisFrame = MessagingSecondsThisFrame;
 }
 
-inline void SystemStatistics::SetPhysicsSecondsThisFrame(float PhysicsSecondsThisFrame)
+inline auto SystemStatistics::SetPhysicsSecondsThisFrame(float PhysicsSecondsThisFrame) -> void
 {
-	_PhysicsSecondsThisFrame = PhysicsSecondsThisFrame;
+    m_PhysicsSecondsThisFrame = PhysicsSecondsThisFrame;
 }
 
-inline void SystemStatistics::SetProcessingSecondsThisFrame(float ProcessingSecondsThisFrame)
+inline auto SystemStatistics::SetProcessingSecondsThisFrame(float ProcessingSecondsThisFrame) -> void
 {
-	_ProcessingSecondsThisFrame = ProcessingSecondsThisFrame;
+    m_ProcessingSecondsThisFrame = ProcessingSecondsThisFrame;
 }
 
-inline void SystemStatistics::SetShipsInCurrentSystemThisFrame(std::uint32_t ShipsInCurrentSystemThisFrame)
+inline auto SystemStatistics::SetShipsInCurrentSystemThisFrame(std::uint32_t ShipsInCurrentSystemThisFrame) -> void
 {
-	_ShipsInCurrentSystemThisFrame = ShipsInCurrentSystemThisFrame;
+    m_ShipsInCurrentSystemThisFrame = ShipsInCurrentSystemThisFrame;
 }
 
-inline void SystemStatistics::SetShotsInCurrentSystemThisFrame(std::uint32_t ShotsInCurrentSystemThisFrame)
+inline auto SystemStatistics::SetShotsInCurrentSystemThisFrame(std::uint32_t ShotsInCurrentSystemThisFrame) -> void
 {
-	_ShotsInCurrentSystemThisFrame = ShotsInCurrentSystemThisFrame;
+    m_ShotsInCurrentSystemThisFrame = ShotsInCurrentSystemThisFrame;
 }
 
 #endif
