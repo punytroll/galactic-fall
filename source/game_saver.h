@@ -8,6 +8,7 @@
 #define GALACTIC_FALL__SOURCE__GAME_SAVER_H
 
 #include <unordered_map>
+#include <unordered_set>
 
 #include <algebra/vector3f.h>
 
@@ -53,8 +54,10 @@ private:
     auto m_WriteStorage(Storage * Storage) -> void;
     auto m_WriteTurret(Turret * Turret) -> void;
     
+    std::unordered_set<Faction *> m_Factions;
     std::unordered_map<Object *, std::string> m_IdentifiersByObject;
     std::ostream & m_OStream;
+    std::unordered_set<System *> m_Systems;
     XMLStream m_XMLStream;
 };
 

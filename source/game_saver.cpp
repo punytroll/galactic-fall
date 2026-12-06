@@ -54,6 +54,7 @@ auto GameSaver::Save(Galaxy & Galaxy, System & CurrentSystem, float TimeWarp, Ve
     m_XMLStream << element << "offset" << attribute << "x" << value << CameraOffset[0] << attribute << "y" << value << CameraOffset[1] << attribute << "z" << value << CameraOffset[2] << end;
     m_XMLStream << element << "field-of-view-y" << attribute << "radians" << value << FieldOfViewY << end;
     m_XMLStream << end;
+    m_Systems.emplace(std::addressof(CurrentSystem));
     m_XMLStream << element << "current-system" << attribute << "object-identifier" << value << m_GetOrRegisterObjectIdentifier(std::addressof(CurrentSystem)) << end;
     if(ObservedCharacter != nullptr)
     {
@@ -63,48 +64,36 @@ auto GameSaver::Save(Galaxy & Galaxy, System & CurrentSystem, float TimeWarp, Ve
     {
         m_XMLStream << element << "command-mind" << attribute << "object-identifier" << value << m_GetOrRegisterObjectIdentifier(CommandMind) << end;
     }
+    
+    auto SystemOfCommandedShip = static_cast<System *>(nullptr);
+    auto CommandedShip = static_cast<Ship *>(nullptr);
+    
     // after this point, only objects are written
     if(CommandMind != nullptr)
     {
         // if no character is available
-        if(CommandMind->GetCharacter() == nullptr)
+        if(auto CommandedCharacter = CommandMind->GetCharacter(); CommandedCharacter != nullptr)
         {
-            // only save the input mind
-            m_WriteObjectRecursive(CommandMind);
-        }
-        else
-        {
-            assert(CommandMind->GetCharacter()->GetMapKnowledge() != nullptr);
-            for(auto ExploredSystem : CommandMind->GetCharacter()->GetMapKnowledge()->GetExploredSystems())
+            // if the commanded character is in a ship
+            CommandedShip = CommandedCharacter->GetShip();
+            if(CommandedShip != nullptr)
             {
-                m_XMLStream << element << "object" << attribute << "type-identifier" << value << ExploredSystem->GetTypeIdentifier() << attribute << "sub-type-identifier" << value << ExploredSystem->GetSubTypeIdentifier() << attribute << "object-identifier" << value << m_GetOrRegisterObjectIdentifier(ExploredSystem);
-                if((ExploredSystem == std::addressof(CurrentSystem)) && (CommandMind->GetCharacter()->GetShip() != nullptr))
-                {
-                    m_XMLStream << element << "aspect-object-container";
-                    m_XMLStream << element << "content" << attribute << "object-identifier" << value << m_GetOrRegisterObjectIdentifier(CommandMind->GetCharacter()->GetShip()) << end;
-                    m_XMLStream << end;
-                }
-                m_XMLStream << end;
-            }
-            // if ship is available
-            if(auto Ship = CommandMind->GetCharacter()->GetShip(); Ship != nullptr)
-            {
-                // save the complete ship
-                assert(Ship->GetFaction() != nullptr);
-                m_XMLStream << element << "object" << attribute << "type-identifier" << value << Ship->GetFaction()->GetTypeIdentifier() << attribute << "sub-type-identifier" << value << Ship->GetFaction()->GetSubTypeIdentifier() << attribute << "object-identifier" << value << m_GetOrRegisterObjectIdentifier(Ship->GetFaction()) << end;
-                m_WriteObjectRecursive(CommandMind->GetCharacter()->GetShip());
+                SystemOfCommandedShip = CommandedShip->GetSystem();
+                assert(SystemOfCommandedShip == CommandedShip->GetContainer());
+                assert(SystemOfCommandedShip == std::addressof(CurrentSystem));
+                m_WriteObjectRecursive(CommandedShip);
             }
             else
             {
-                // only save the character
-                m_WriteObjectRecursive(CommandMind->GetCharacter());
+                // only save the commanded character
+                m_WriteObjectRecursive(CommandedCharacter);
             }
-            // save hangars
+            // save the hangars of the commanded character
             for(auto const & [SystemIdentifier, System] : Galaxy.GetSystems())
             {
                 for(auto Planet : System->GetPlanets())
                 {
-                    auto Hangar = Planet->GetHangar(CommandMind->GetCharacter());
+                    auto Hangar = Planet->GetHangar(CommandedCharacter);
                     
                     if(Hangar != nullptr)
                     {
@@ -119,10 +108,26 @@ auto GameSaver::Save(Galaxy & Galaxy, System & CurrentSystem, float TimeWarp, Ve
                 }
             }
         }
+        else
+        {
+            // only save the commanded mind
+            m_WriteObjectRecursive(CommandMind);
+        }
     }
-    else
+    for(auto Faction : m_Factions)
     {
-        m_XMLStream << element << "object" << attribute << "type-identifier" << value << CurrentSystem.GetTypeIdentifier() << attribute << "sub-type-identifier" << value << CurrentSystem.GetSubTypeIdentifier() << attribute << "object-identifier" << value << m_GetOrRegisterObjectIdentifier(std::addressof(CurrentSystem)) << end;
+        m_XMLStream << element << "object" << attribute << "type-identifier" << value << Faction->GetTypeIdentifier() << attribute << "sub-type-identifier" << value << Faction->GetSubTypeIdentifier() << attribute << "object-identifier" << value << m_GetOrRegisterObjectIdentifier(Faction) << end;
+    }
+    for(auto System : m_Systems)
+    {
+        m_XMLStream << element << "object" << attribute << "type-identifier" << value << System->GetTypeIdentifier() << attribute << "sub-type-identifier" << value << System->GetSubTypeIdentifier() << attribute << "object-identifier" << value << m_GetOrRegisterObjectIdentifier(System);
+        if(System == SystemOfCommandedShip)
+        {
+            m_XMLStream << element << "aspect-object-container";
+            m_XMLStream << element << "content" << attribute << "object-identifier" << value << m_GetOrRegisterObjectIdentifier(CommandedShip) << end;
+            m_XMLStream << end;
+        }
+        m_XMLStream << end;
     }
     m_XMLStream << end; // save
     m_OStream << std::endl;
@@ -163,8 +168,10 @@ auto GameSaver::m_WriteCharacter(Character * Character) -> void
     assert(Character != nullptr);
     m_XMLStream << element << "credits" << attribute << "value" << value << Character->GetCredits() << end;
     m_XMLStream << element << "map-knowledge";
+    assert(Character->GetMapKnowledge() != nullptr);
     for(auto ExploredSystem : Character->GetMapKnowledge()->GetExploredSystems())
     {
+        m_Systems.emplace(ExploredSystem);
         m_XMLStream << element << "explored-system" << attribute << "object-identifier" << value << m_GetOrRegisterObjectIdentifier(ExploredSystem) << end;
     }
     m_XMLStream << end;
@@ -352,6 +359,7 @@ auto GameSaver::m_WriteShip(Ship * Ship) -> void
     m_XMLStream << element << "maximum-turn-speed" << attribute << "value" << value << Ship->GetMaximumTurnSpeed() << end;
     // save current values
     assert(Ship->GetFaction() != nullptr);
+    m_Factions.emplace(Ship->GetFaction());
     m_XMLStream << element << "faction" << attribute << "object-identifier" << value << m_GetOrRegisterObjectIdentifier(Ship->GetFaction()) << end;
     m_XMLStream << element << "fuel" << attribute << "value" << value << Ship->GetFuel() << end;
     m_XMLStream << element << "hull" << attribute << "value" << value << Ship->GetHull() << end;
